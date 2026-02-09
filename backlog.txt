@@ -1,0 +1,1 @@
+1 - A senha retornada pelo banco de dados (armazenada nesse formato), vem junto do pfx, alterar tanto no banco quanto na API na hora de enviar a senha, para ser criptografada, e a mesma ser apenas descriptografada no momento da instalação, depois excluida.
