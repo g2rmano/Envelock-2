@@ -12,3 +12,6 @@ def base64_converter(data,in_or_out):
     
 def cert_password(data):
     return json.loads(data)["senha_pfx"]
+
+def cert_name(data):
+    return json.loads(data)["nome_certificado"]

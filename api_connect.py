@@ -78,6 +78,28 @@ def require_authentication(func):
     return wrapper
 
 
+def require_group(group_name):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            global current_token, groups
+            if current_token is None:
+                authenticate(user, password)
+            if group_name not in groups:
+                raise PermissionError(f"❌ Access denied. Required group: '{group_name}'")
+            try:
+                return func(*args, **kwargs)
+            except requests.exceptions.HTTPError as e:
+                if e.response.status_code == 401 or e.response.status_code == 403:
+                    renew_token()
+                    if group_name not in groups:
+                        raise PermissionError(f"❌ Access denied. Required group: '{group_name}'")
+                    return func(*args, **kwargs)
+                else:
+                    raise
+        return wrapper
+    return decorator
+
+
 @require_authentication
 def list_certificates():
     global current_token
@@ -108,6 +130,11 @@ def download_certificate(cert_id):
         print("⚠️ Error downloading certificate:", e)
         raise
 
-    print(response.content)
     return response.content
+
+
+
+
+
+
 
